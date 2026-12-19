@@ -1,0 +1,8 @@
+{
+  "name": "Remix KiosTani Subsidi",
+  "description": "Aplikasi pemantauan stok pupuk bersubsidi dan verifikasi pengurangan kuota petani penerima secara real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
