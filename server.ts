@@ -89,7 +89,7 @@ function safeCompareSecret(input: string, secret: string): boolean {
 function getSetupStatus() {
   const envPasscodeConfigured = Boolean(process.env.OWNER_PASSCODE && process.env.OWNER_PASSCODE.trim().length > 0);
   const ownerRow = db.prepare("SELECT id FROM users WHERE role = 'pemilik' LIMIT 1").get() as { id: number } | undefined;
-  const setupRequired = !envPasscodeConfigured && !ownerRow;
+  const setupRequired = !ownerRow;
   const storeNameRow = db.prepare("SELECT value FROM app_settings WHERE key = 'store_name'").get() as { value: string } | undefined;
   const storeCodeRow = db.prepare("SELECT value FROM app_settings WHERE key = 'store_code'").get() as { value: string } | undefined;
 
@@ -2301,8 +2301,30 @@ Aturan ekstraksi:
   // Vite middleware in development, static dist/ in production
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+      },
       appType: 'spa',
+    });
+    // Vite 8 client unconditionally attempts a WS connection to :24678 even when hmr/ws are false
+    app.get('/@vite/client', async (_req, res, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result?.code) {
+          next();
+          return;
+        }
+        const patched = result.code.replace(
+          'transport.connect(createHMRHandler(handleMessage));',
+          '/* Vite HMR WebSocket disabled in middlewareMode */',
+        );
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.send(patched);
+      } catch {
+        next();
+      }
     });
     app.use(vite.middlewares);
   } else {

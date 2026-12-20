@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Globe, KeyRound, PackagePlus, Receipt, Search, Store, Tag, Trash2, UserPlus, Wifi, X } from 'lucide-react';
 import type { AuthUser, DashboardPayload, DistributorRestockRecord, FertilizerCode, StaffMember } from '../types.ts';
 import { formatDateTime, formatKg, formatRupiah } from '../utils/format.ts';
+import { PasswordInput } from './PasswordInput.tsx';
 
 interface StoreAdminPanelProps {
   token: string;
@@ -973,8 +974,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">Kata Sandi Saat Ini *</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 value={ownerCurrentPassword}
                 onChange={(e) => setOwnerCurrentPassword(e.target.value)}
@@ -988,8 +988,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
                 <label className="block text-xs font-medium text-slate-700 mb-1">
                   Kata Sandi Baru (min. 6 karakter)
                 </label>
-                <input
-                  type="password"
+                <PasswordInput
                   minLength={6}
                   maxLength={128}
                   value={ownerNewPassword}
@@ -1000,8 +999,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Konfirmasi Kata Sandi Baru</label>
-                <input
-                  type="password"
+                <PasswordInput
                   minLength={ownerNewPassword ? 6 : undefined}
                   maxLength={128}
                   required={Boolean(ownerNewPassword)}
@@ -1074,8 +1072,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Kata Sandi (min. 6) *</label>
-                <input
-                  type="password"
+                <PasswordInput
                   required
                   minLength={6}
                   value={clerkPassword}
@@ -1248,8 +1245,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">Kata Sandi Pemilik *</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 value={resetRdkkPassword}
                 onChange={(e) => setResetRdkkPassword(e.target.value)}
@@ -1325,8 +1321,7 @@ export const StoreAdminPanel: React.FC<StoreAdminPanelProps> = ({
               <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Kata Sandi Baru (min. 6 karakter)
               </label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 minLength={6}
                 maxLength={128}

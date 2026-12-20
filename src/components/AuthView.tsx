@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { AuthUser, RecipientPortalData } from '../types.ts';
 import { formatDateTime, formatKg, formatNumber, formatSeasonMt } from '../utils/format.ts';
+import { PasswordInput } from './PasswordInput.tsx';
 
 interface AuthViewProps {
   setupRequired: boolean;
@@ -624,8 +625,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-700 mb-1.5">Kata Sandi (min. 6 karakter)</label>
-                      <input
-                        type="password"
+                      <PasswordInput
                         required
                         minLength={6}
                         value={ownerPassword}
@@ -668,8 +668,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1.5">Kata Sandi</label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
